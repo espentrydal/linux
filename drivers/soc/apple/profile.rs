@@ -521,6 +521,18 @@ pub(crate) const T8132: PlatformProfile = PlatformProfile {
     ..T8122
 };
 
+/// MacBook Pro 14" M4 (J604). Same T8132 SEP and SPI2 bus at `0x3ad108000`,
+/// but its ADT names the Mesa sensor `R3` (J613's generation: `0x3352`, SPI
+/// mode 1, FSCl calibration, no nonce session or signed root key).
+pub(crate) const T8132_J604: PlatformProfile = PlatformProfile {
+    name: "T8132/J604",
+    sensor: SensorProfile {
+        controller_base: 0x3_ad10_8000,
+        ..T8122.sensor
+    },
+    ..T8122
+};
+
 /// MacBook Air M5 (J813 and J815). Their ADTs (macOS 27.0 stub firmware) put
 /// the Mesa sensor (`V3`, the J700/J713/J714s generation) on spi2 at
 /// `0x3a5108000`, 8 MHz, chip select 0, with power on the NUB GPIO controller
@@ -751,6 +763,9 @@ fn select(
         return Ok(&T6050);
     }
     if has(b"apple,t8132") {
+        if has(b"apple,j604") {
+            return Ok(&T8132_J604);
+        }
         return Ok(&T8132);
     }
     // The J815 and J813 ADTs have the sensor (mesa) on spi2 at 0x3a5108000.
@@ -849,7 +864,7 @@ mod tests {
     fn selection_follows_the_soc() {
         assert_eq!(picked(&[b"apple,j713", b"apple,t8132"]), Some(T8132.name));
         assert_eq!(picked(&[b"apple,j715", b"apple,t8132"]), Some(T8132.name));
-        assert_eq!(picked(&[b"apple,j604", b"apple,t8132"]), Some(T8132.name));
+        assert_eq!(picked(&[b"apple,j604", b"apple,t8132"]), Some(T8132_J604.name));
         assert_eq!(picked(&[b"apple,j773g", b"apple,t8132"]), Some(T8132.name));
         assert_eq!(picked(&[b"apple,j613", b"apple,t8132"]), Some(T8132.name));
         assert_eq!(picked(&[b"apple,t8132"]), Some(T8132.name));
