@@ -709,7 +709,8 @@ static void apple_radio_register(struct platform_device *pdev, struct apple_pcie
 
 	if (!pcie->managed_sids)
 		return;
-	if (!of_machine_is_compatible("apple,j713") ||
+	if (!(of_machine_is_compatible("apple,j713") ||
+	      of_machine_is_compatible("apple,j604")) ||
 	    !of_device_is_compatible(pcie->dev->of_node, "apple,t8132-pcie") ||
 	    pcie->managed_sids != (BIT(1) | BIT(2)) || pcie->piodma_supplier ||
 	    !list_is_singular(&pcie->ports) || pcie->nvecs != 32 || !pcie->hw->port_msiaddr_hi ||
