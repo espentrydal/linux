@@ -680,6 +680,8 @@
 	};
 };
 
+#include "t8132-j713-j715-dpaudio.dtsi"
+
 /*
  * Keyboard backlight on macOS's scale: its levels 0.0625..1.0 drive
  * 69..336 of 960 PWM cycles, on = 52 + 284 * level, so the top level is
