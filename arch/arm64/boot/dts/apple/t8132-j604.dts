@@ -536,6 +536,7 @@
 };
 
 #include "t8132-j604-atcphy-tunables.dtsi"
+#include "t8132-j604-usb4.dtsi"
 
 /*
  * External displays over USB-C: both pipes (dcpext0/1), routed through each
