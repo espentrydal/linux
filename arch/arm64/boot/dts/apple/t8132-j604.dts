@@ -824,3 +824,24 @@
 &aop_spmi1 {
 	status = "okay";
 };
+
+/*
+ * Apple Neural Engine (H16G, matching t8132-j713.dts): all five ps_ane_*
+ * domains are already enabled in t8132-pmgr.dtsi and aura preloads the
+ * firmware text/data regions at boot.
+ */
+&ane_dart0 {
+	status = "okay";
+};
+
+&ane_dart1 {
+	status = "okay";
+};
+
+&ane_dart2 {
+	status = "okay";
+};
+
+&ane {
+	status = "okay";
+};
